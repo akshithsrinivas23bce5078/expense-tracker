@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Income | Expense Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<div class="container">
+  <h2>Income</h2>
+  <p style="font-weight:bold;">Total Income: ₹{{ total_income }}</p>
+
+  <table>
+    <tr>
+      <th>Date</th>
+      <th>Amount</th>
+      <th>Category</th>
+    </tr>
+    {% for e in incomes %}
+    <tr>
+      <td>{{ e.date }}</td>
+      <td>{{ -e.amount }}</td>
+      <td>{{ e.category }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <a href="{{ url_for('index') }}">⬅ Back</a>
+</div>
+</body>
+</html>

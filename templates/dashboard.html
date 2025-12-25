@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h2>Expense Dashboard</h2>
+
+    <div class="charts-grid">
+        <div class="chart-wrapper">
+            <h3>Debited (Expenses)</h3>
+            <p style="text-align:center; font-weight:bold;">Total Spent: ₹{{ total_spent }}</p>
+            <canvas id="expenseChartDebited" class="chart-canvas"></canvas>
+        </div>
+
+        <div class="chart-wrapper">
+            <h3>Credited (Income)</h3>
+            <p style="text-align:center; font-weight:bold;">Total Earned: ₹{{ total_earned }}</p>
+            <canvas id="expenseChartCredited" class="chart-canvas"></canvas>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const debitedCategories = {{ debited_categories | tojson }};
+            const debitedTotals = {{ debited_totals | tojson }};
+            const creditedCategories = {{ credited_categories | tojson }};
+            const creditedTotals = {{ credited_totals | tojson }};
+
+            let any = false;
+            if (debitedCategories && debitedCategories.length) {
+                renderExpenseChart(debitedCategories, debitedTotals, 'expenseChartDebited');
+                any = true;
+            }
+            if (creditedCategories && creditedCategories.length) {
+                renderExpenseChart(creditedCategories, creditedTotals, 'expenseChartCredited');
+                any = true;
+            }
+            if (!any) {
+                const p = document.createElement('p');
+                p.textContent = 'No expense data to display.';
+                document.querySelector('.container').appendChild(p);
+            }
+        });
+    </script>
+
+    <a href="{{ url_for('index') }}">⬅ Back</a>
+</div>
+
+</body>
+</html>

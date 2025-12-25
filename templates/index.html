@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+<div style="display:flex;align-items:center;gap:12px;">
+    <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="logo" style="width:48px;height:48px;" />
+    <h1>Expense Tracker</h1>
+</div>
+
+<a href="{{ url_for('add_expense') }}">➕ Add Expense</a> |
+<a href="{{ url_for('add_income') }}">➕ Add Income</a> |
+<a href="{{ url_for('income') }}">💰 Income</a> |
+<a href="{{ url_for('dashboard') }}">📊 Dashboard</a> |
+<a href="{{ url_for('export_csv') }}">⬇ Export</a> |
+<a href="{{ url_for('download_db') }}">⬇ Download DB</a> |
+<a href="{{ url_for('logout') }}">🚪 Logout</a>
+
+<br><br>
+
+<input type="month" id="month" onchange="filterByMonth()">
+
+<h3>Total Spent: ₹{{ total_spent }} / ₹{{ budget }}</h3>
+
+<table>
+    <tr>
+        <th>Date</th>
+        <th>Amount</th>
+        <th>Category</th>
+        <th>Type</th>
+        <th>Actions</th>
+    </tr>
+    {% for e in expenses %}
+    <tr>
+        <td>{{ e.date }}</td>
+        <td>
+            {% if e.amount < 0 %}
+                ₹{{ -e.amount }}
+            {% else %}
+                ₹{{ e.amount }}
+            {% endif %}
+        </td>
+        <td>{{ e.category }}</td>
+        <td>{% if e.amount < 0 %}Income{% else %}Expense{% endif %}</td>
+        <td>
+            <form method="POST" action="{{ url_for('delete_expense', expense_id=e.id) }}" onsubmit="return confirm('Delete this expense?');">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<script src="{{ url_for('static', filename='js/filters.js') }}"></script>
+<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+
+<script>
+    budgetAlert({{ total_spent }}, {{ budget }});
+</script>
+
+</body>
+</html>
